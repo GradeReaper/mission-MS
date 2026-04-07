@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKCET MS Portal </title>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'JetBrains Mono',monospace;
+  color:#e2e8f0;
+  background:url('https://educrib-uploads.blr1.cdn.digitaloceanspaces.com/colleges/uploads/06cbf058cd7f830de0281df0afb97e72coversree.jpg') no-repeat center/cover;
+}
+
+.overlay{
+  background:rgba(2,6,23,0.85);
+  min-height:100vh;
+}
+
+.nav{
+  background:#0f172a;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #1e293b;
+}
+
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:scrollHero 10s ease-in-out infinite alternate;
+}
+
+@keyframes scrollHero{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-40px)}
+}
+
+.hero h1{font-size:36px;color:#22c55e;margin:0}
+.hero p{color:#94a3b8}
+
+.container{max-width:1000px;margin:auto;padding:20px}
+
+.section{
+  border:1px solid #1e293b;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.section-header{
+  padding:15px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+}
+
+.section-content{
+  display:none;
+  padding:15px;
+  border-top:1px solid #1e293b;
+}
+
+.tag{font-size:12px}
+.high{color:#22c55e}
+.repeat{color:#ef4444}
+.important{color:#f59e0b}
+
+li{margin:6px 0;cursor:pointer}
+li:hover{color:#38bdf8}
+
+.modal{
+ display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+ background:rgba(0,0,0,0.8);
+ justify-content:center;align-items:center
+}
+
+.modal-content{
+ background:#020617;
+ padding:20px;
+ border-radius:10px;
+ border:1px solid #1e293b;
+ max-width:500px
+}
+
+.close{cursor:pointer;color:#ef4444;float:right}
+
+footer{text-align:center;padding:10px;color:#64748b;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="nav">
+  <span>SKCET (definitely real)</span>
+  <small>"25 years of PDFs > teaching"</small>
+</div>
+
+<div class="hero">
+  <h1>Material Science Survival Portal</h1>
+  <p>Better GPA through strategic laziness</p>
+</div>
+
+<div class="container">
+
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    Important Topics <span class="tag important">HIGH MARKS</span>
+  </div>
+  <div class="section-content">
+    <ul>
+      <li onclick="show('michelson')">Michelson Interferometer</li>
+      <li onclick="show('diffraction')">Single Slit Diffraction</li>
+      <li onclick="show('schrodinger')">Schrödinger Equation</li>
+      <li onclick="show('box')">Particle in Box</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    Repeated Topics <span class="tag repeat">FREQUENT</span>
+  </div>
+  <div class="section-content">
+    <ul>
+      <li>CO2 Laser</li>
+      <li>Fiber Classification</li>
+      <li>Sol-Gel Method</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    Priority Plan <span class="tag high">DO FIRST</span>
+  </div>
+  <div class="section-content">
+    <ol>
+      <li>Quantum (Schrödinger + Box)</li>
+      <li>Optics</li>
+      <li>Laser + LED</li>
+      <li>Fiber numericals</li>
+    </ol>
+  </div>
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">X</span>
+    <div id="modal-text"></div>
+  </div>
+</div>
+
+<footer>
+  unofficial. unapproved. actually useful.
+</footer>
+
+</div>
+
+<script>
+function toggle(el){
+  const content = el.nextElementSibling;
+  content.style.display = content.style.display === 'block' ? 'none' : 'block';
+}
+
+function show(topic){
+  const data={
+    michelson:'Measures wavelength. Draw diagram + steps.',
+    diffraction:'Know minima condition + intensity pattern.',
+    schrodinger:'Core derivation. Very high probability.',
+    box:'En = n^2 h^2 / 8mL^2'
+  };
+  document.getElementById('modal-text').innerText=data[topic];
+  document.getElementById('modal').style.display='flex';
+}
+
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+}
+</script>
+
+</body>
+</html>
